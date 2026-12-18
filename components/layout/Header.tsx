@@ -47,7 +47,7 @@ export function Header() {
         <Link
           href="/"
           className="flex items-center gap-2.5"
-          aria-label={`${site.shortName} – početna`}
+          aria-label={`${site.shortName} Privatni detektiv – početna`}
         >
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-gold-bright">
             <Icon name="searchPerson" size={20} />

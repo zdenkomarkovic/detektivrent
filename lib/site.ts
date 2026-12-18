@@ -75,6 +75,7 @@ export const nav = [
   { label: "Početna", href: "/" },
   { label: "Bračne prevare", href: "/detektiv-za-bracne-prevare" },
   { label: "Usluge", href: "/usluge" },
+  { label: "Cenovnik", href: "/cenovnik" },
   { label: "Lokacije", href: "/lokacije" },
   { label: "Kako radimo", href: "/kako-radimo" },
   { label: "O nama", href: "/o-nama" },

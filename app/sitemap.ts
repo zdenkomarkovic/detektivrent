@@ -6,12 +6,13 @@ import { locations, locationPath } from "@/lib/locations";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Fiksni datum poslednje veće izmene sadržaja (ažurirati pri izmenama) – ne "sada" pri svakom buildu
-  const now = new Date("2026-09-25");
+  const now = new Date("2026-12-18");
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/detektiv-za-bracne-prevare`, lastModified: now, changeFrequency: "monthly", priority: 0.95 },
     { url: `${SITE_URL}/usluge`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/cenovnik`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/lokacije`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/kako-radimo`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE_URL}/o-nama`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Location } from "@/lib/locations";
+import { posts } from "@/lib/posts";
 import { locations, locationPath, neighborLocations } from "@/lib/locations";
 import { getService } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -13,7 +14,7 @@ import { ServiceCard } from "@/components/sections/ServiceCard";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { locationBusinessSchema, faqSchema } from "@/lib/schema";
+import { locationServiceSchema, faqSchema } from "@/lib/schema";
 
 function renderExtra(
   sections: NonNullable<Location["extraSections"]>,
@@ -39,7 +40,13 @@ function renderExtra(
         )}
       </div>
       {isHq && sec.title.startsWith("Cena") && (
-        <p className="mt-4 text-sm">
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <Link
+            href="/cenovnik"
+            className="font-semibold text-gold underline underline-offset-4"
+          >
+            Cenovnik usluga
+          </Link>
           <Link
             href="/blog/koliko-kosta-privatni-detektiv-u-srbiji"
             className="font-semibold text-gold underline underline-offset-4"
@@ -69,7 +76,7 @@ export function LocationTemplate({ location }: { location: Location }) {
   return (
     <>
       <JsonLd
-        data={locationBusinessSchema({
+        data={locationServiceSchema({
           cityName: location.name,
           path,
           description: metaDesc,
@@ -241,6 +248,38 @@ export function LocationTemplate({ location }: { location: Location }) {
         <div className="mt-6">
           <FaqAccordion items={location.faqs} />
         </div>
+      </Section>
+
+      {/* Korisni tekstovi (interno povezivanje ka blogu) */}
+      <Section tone="white" containerSize="narrow">
+        <h2 className="font-display text-xl font-bold">Korisni tekstovi</h2>
+        <ul className="mt-3 space-y-2">
+          {[
+            "znakovi-da-vas-partner-vara",
+            "da-li-je-legalno-angazovati-privatnog-detektiva",
+            "koliko-kosta-privatni-detektiv-u-srbiji",
+          ]
+            .map((s) => posts.find((p) => p.slug === s))
+            .filter((p): p is NonNullable<typeof p> => Boolean(p))
+            .map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/blog/${p.slug}`}
+                  className="text-gold underline underline-offset-4"
+                >
+                  {p.title}
+                </Link>
+              </li>
+            ))}
+          <li>
+            <Link
+              href="/cenovnik"
+              className="text-gold underline underline-offset-4"
+            >
+              Cenovnik detektivskih usluga
+            </Link>
+          </li>
+        </ul>
       </Section>
 
       {/* Obližnji gradovi */}

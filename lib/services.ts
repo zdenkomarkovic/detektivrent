@@ -153,7 +153,7 @@ export const services: Service[] = [
     title: "Poligrafsko testiranje – ispitivanje na detektoru laži",
     metaTitle: "Poligrafsko testiranje (detektor laži) | Cena | Marinković",
     metaDescription:
-      "Poligrafsko testiranje kod iskusnog ispitivača: provera vernosti, krađe u firmi, zaposlenih i svedoka. Diskretno, standardizovana metodologija, pisani nalaz.",
+      "Poligrafsko testiranje od 150 €: provera vernosti, krađe u firmi, zaposlenih i svedoka. Diskretno, standardizovana metodologija, pisani nalaz.",
     summary:
       "Ispitivanje na poligrafu po standardizovanoj metodologiji – za privatne sumnje i za proveru u firmi.",
     icon: "polygraph",
@@ -380,14 +380,14 @@ export const services: Service[] = [
     title: "Detekcija prislušnih uređaja i GPS lokatora (debagovanje)",
     metaTitle: "Detekcija prisluškivača i GPS uređaja | Marinković",
     metaDescription:
-      "Pretraga prostorija, vozila i uređaja na prisluškivače, skrivene kamere i GPS lokatore. Profesionalna oprema, RF analiza, fizički pregled i pisani nalaz.",
+      "Pregled prostorija, vozila i uređaja na prisluškivanje, skrivene kamere i GPS lokatore. RF analiza, fizički pregled, pisani nalaz. Cena od 200 €.",
     summary:
       "Pretraga prostora, vozila i uređaja na prisluškivače, skrivene kamere i GPS lokatore.",
     icon: "bug",
     featured: true,
     intro: [
       "Ako vaše privatne razgovore ili poslovne planove „neko unapred zna”, moguće je da ste pod nadzorom. Skriveni mikrofoni, kamere i GPS lokatori danas su jeftini i mali, a postavljaju se za nekoliko minuta – u kancelariji, automobilu, spavaćoj sobi ili poklonu.",
-      "Detekcija (debagovanje) je sistematska pretraga prostora i predmeta profesionalnom opremom, u tišini i bez najave, kako eventualni uređaj ne bi bio isključen pre pregleda.",
+      "Detekcija (debagovanje), odnosno pregled prostora na prisluškivanje, je sistematska pretraga prostorija, vozila i predmeta profesionalnom opremom, u tišini i bez najave, kako eventualni uređaj ne bi bio isključen pre pregleda.",
     ],
     when: [
       "Poverljive informacije iz firme ili porodice „procure” bez logičnog objašnjenja",
@@ -410,6 +410,14 @@ export const services: Service[] = [
       {
         q: "Šta da radim ako sumnjam da sam prisluškivan?",
         a: "Ne pretražujte sami i ne pričajte o tome u prostoru pod sumnjom. Zakažite pregled sa neutralne lokacije ili telefonom koji nije kompromitovan.",
+      },
+      {
+        q: "Kako izgleda pregled prostora i vozila na prisluškivanje?",
+        a: "Pregled počinje razgovorom o tome šta sumnjate i gde. Zatim radimo analizu radiofrekventnog spektra, traženje objektiva skrivenih kamera i fizički pregled prostorija, nameštaja i vozila. Na kraju dobijate pisani nalaz sa pregledanim zonama.",
+      },
+      {
+        q: "Da li radite pregled prostorija na prislušne uređaje i skrivene kamere?",
+        a: "Da. Pregledamo stanove, kancelarije, poslovne prostore i vozila, a po potrebi i telefone i mrežnu opremu. Možemo da radimo i redovne kontrolne preglede.",
       },
       {
         q: "Uklanjate li pronađeni uređaj?",

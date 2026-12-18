@@ -123,29 +123,21 @@ export function serviceSchema(input: {
   };
 }
 
-/** LocalBusiness varijanta za gradsku stranicu – isto preduzeće, naglašeno područje rada. */
-export function locationBusinessSchema(input: {
+/** Gradska stranica: ista firma, usluga sa naglašenim područjem rada (ne posebna filijala). */
+export function locationServiceSchema(input: {
   cityName: string;
   path: string;
   description: string;
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": ["ProfessionalService", "LocalBusiness"],
-    name: `${site.name} – ${input.cityName}`,
+    "@type": "Service",
+    serviceType: "Detektivske usluge",
+    name: `Privatni detektiv ${input.cityName}`,
     description: input.description,
     url: `${SITE_URL}${input.path}`,
-    parentOrganization: { "@id": ORG_ID },
-    telephone: site.phoneHref,
-    email: site.email,
-    priceRange: "$$",
-    image: `${SITE_URL}/opengraph-image`,
+    provider: { "@id": ORG_ID },
     areaServed: { "@type": "City", name: input.cityName },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: site.address.locality,
-      addressCountry: site.address.country,
-    },
   };
 }
 

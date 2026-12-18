@@ -8,6 +8,8 @@ import {
   getRelatedServices,
 } from "@/lib/services";
 import { site } from "@/lib/site";
+import { getPrice } from "@/lib/prices";
+import { posts } from "@/lib/posts";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -18,6 +20,24 @@ import { ServiceCard } from "@/components/sections/ServiceCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { serviceSchema, faqSchema } from "@/lib/schema";
+
+// Povezani tekstovi sa bloga po usluzi (interno povezivanje).
+const RELATED_POSTS: Record<string, string[]> = {
+  "porodicne-i-partnerske-istrage": [
+    "znakovi-da-vas-partner-vara",
+    "kako-dokazati-prevaru-u-braku",
+    "da-li-je-legalno-angazovati-privatnog-detektiva",
+  ],
+  "pracenje-i-opservacija": [
+    "da-li-je-legalno-angazovati-privatnog-detektiva",
+    "koliko-kosta-privatni-detektiv-u-srbiji",
+  ],
+  "poligrafsko-testiranje": [
+    "poligrafsko-testiranje-kako-izgleda",
+    "koliko-kosta-privatni-detektiv-u-srbiji",
+  ],
+  "poslovne-istrage-i-provere": ["koliko-kosta-privatni-detektiv-u-srbiji"],
+};
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -49,6 +69,10 @@ export default async function ServicePage({
   if (!service) notFound();
 
   const related = getRelatedServices(slug);
+  const price = getPrice(slug);
+  const relatedPosts = (RELATED_POSTS[slug] ?? [])
+    .map((s) => posts.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const path = `/usluge/${service.slug}`;
 
   return (
@@ -147,6 +171,46 @@ export default async function ServicePage({
                 ))}
               </ul>
             </div>
+
+            {price && (
+              <div className="mt-10 rounded-2xl border border-gold/30 bg-gold-tint p-6">
+                <h2 className="font-display text-xl font-bold">Okvirna cena</h2>
+                <p className="mt-2 text-ink-mute">
+                  <span className="font-display text-2xl font-bold text-gold">
+                    {price.price}
+                  </span>
+                  {price.unit && <span className="ml-1.5">{price.unit}</span>}
+                </p>
+                <p className="mt-2 text-sm text-muted">
+                  Cena je orijentaciona. Tačnu ponudu dobijate posle poverljivog
+                  razgovora, a pre početka rada.{" "}
+                  <Link
+                    href="/cenovnik"
+                    className="font-semibold text-gold underline underline-offset-4"
+                  >
+                    Ceo cenovnik
+                  </Link>
+                </p>
+              </div>
+            )}
+
+            {relatedPosts.length > 0 && (
+              <div className="mt-10">
+                <h2 className="font-display text-xl font-bold">Pročitajte i</h2>
+                <ul className="mt-3 space-y-2">
+                  {relatedPosts.map((p) => (
+                    <li key={p.slug}>
+                      <Link
+                        href={`/blog/${p.slug}`}
+                        className="text-gold underline underline-offset-4"
+                      >
+                        {p.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {service.externalUrl && (
               <div className="mt-10">

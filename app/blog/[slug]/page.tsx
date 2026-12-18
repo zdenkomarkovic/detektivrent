@@ -60,6 +60,14 @@ function renderBlock(block: Block, i: number) {
           ))}
         </ol>
       );
+    case "link":
+      return (
+        <p key={i}>
+          <Link href={block.href} className="font-semibold text-gold underline underline-offset-4">
+            {block.text}
+          </Link>
+        </p>
+      );
     default:
       return <p key={i}>{block.text}</p>;
   }

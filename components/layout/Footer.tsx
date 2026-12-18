@@ -163,10 +163,10 @@ export function Footer() {
             detektivskoj delatnosti.
           </p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link href="/cesta-pitanja" className="hover:text-gold-bright">
+            <Link href="/cesta-pitanja" className="inline-block py-1 hover:text-gold-bright">
               Česta pitanja
             </Link>
-            <Link href="/politika-privatnosti" className="hover:text-gold-bright">
+            <Link href="/politika-privatnosti" className="inline-block py-1 hover:text-gold-bright">
               Politika privatnosti
             </Link>
             <span>

@@ -6,7 +6,8 @@ export type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "ol"; items: string[] };
+  | { type: "ol"; items: string[] }
+  | { type: "link"; text: string; href: string };
 
 export interface Post {
   slug: string;
@@ -23,6 +24,60 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  {
+    slug: "kako-dokazati-prevaru-u-braku",
+    title: "Kako dokazati prevaru u braku: šta je dozvoljeno, a šta ne",
+    metaTitle: "Kako dokazati prevaru u braku zakonito | Marinković",
+    metaDescription:
+      "Koje dokaze o neverstvu možete zakonito da prikupite, šta ne smete da radite (tuđi nalozi, prisluškivanje) i kada ima smisla angažovati detektiva.",
+    excerpt:
+      "Šta možete sami da sačuvate, koje greške ruše dokaz pre nego što stigne do sudije i u kom trenutku je pametnije da dokumentaciju prepustite profesionalcu.",
+    date: "2026-12-18",
+    readingMinutes: 5,
+    tags: ["bračne prevare", "dokazi"],
+    body: [
+      { type: "p", text: "Kada sumnja u neverstvo preraste u sigurnost, većina ljudi odmah traži dokaz. Problem je što se dokaz najčešće traži na načine koji ga uništavaju: čitanjem tuđeg telefona, praćenjem automobilom ili postavljanjem lokatora. Takav materijal ne samo da može da bude odbačen, nego vas može dovesti u lošiji položaj nego partnera." },
+
+      { type: "h2", text: "Zašto vam dokaz uopšte treba" },
+      { type: "p", text: "Sama sumnja ne pomaže ni u razgovoru, ni u postupku. Da li će dokaz o neverstvu imati težinu zavisi od toga šta želite da postignete: razvod, podelu imovine, starateljstvo ili izdržavanje. Zato je pametno da se pre bilo kakvog prikupljanja posavetujete sa advokatom, koji najbolje zna šta u vašem slučaju vredi." },
+
+      { type: "h2", text: "Šta možete bezbedno da uradite sami" },
+      { type: "ul", items: [
+        "Beležite datume, vremena i okolnosti koje primetite, uz kratak opis (promena rasporeda, neobjašnjiva odsustva, nepoznati troškovi).",
+        "Sačuvajte poruke, slike i pozive koje ste primili na svom uređaju i na svom nalogu.",
+        "Sačuvajte izvode i račune sa zajedničkih računa kojima legitimno imate pristup.",
+        "Zapišite imena osoba koje su nešto sopstvenim očima videle, jer svedok može da bude važan.",
+      ]},
+
+      { type: "h2", text: "Šta ne treba da radite" },
+      { type: "ul", items: [
+        "Nemojte da ulazite u partnerov telefon, mejl ili nalog na društvenim mrežama bez njegovog pristanka. Pristup tuđim nalozima može da bude nezakonit.",
+        "Nemojte da prisluškujete razgovore, snimate partnera na mestima gde očekuje privatnost, niti da postavljate lokator na njegovo vozilo.",
+        "Nemojte da pratite partnera sami: lako se primeti, a tako se obično otkrije samo da ste vi počeli da ga pratite.",
+        "Nemojte da objavljujete sumnje ili dokaze na društvenim mrežama.",
+      ]},
+      { type: "p", text: "Ako ste nešto od ovoga već uradili, ne brišite tragove i ne paničite, već to kažite advokatu pre nego što bilo šta dalje preduzmete." },
+
+      { type: "h2", text: "Kada ima smisla angažovati detektiva" },
+      { type: "p", text: "Detektiv je opravdan kada sumnja traje, a nemate ništa konkretno, kada treba utvrditi ko je treća osoba ili kada vam je potreban izveštaj koji advokat može da priloži u postupku. Licencirani detektiv radi u okviru Zakona o detektivskoj delatnosti, pa ono što prikupi ne ruši vaš slučaj." },
+      { type: "p", text: "Rezultat je pisani izveštaj sa hronologijom i foto i video dokumentacijom. Konačnu ocenu dokaza uvek daje sud, ali zakonito prikupljen materijal ima mnogo veće šanse da bude upotrebljiv." },
+
+      { type: "h2", text: "Kako da pristupite prvom razgovoru" },
+      { type: "ul", items: [
+        "Opišite šta znate i šta želite da postignete, bez šminkanja.",
+        "Pitajte šta tačno dobijate na kraju i da li je izveštaj prilagođen postupku.",
+        "Tražite okvirnu cenu pre početka rada i dogovorite obim.",
+      ]},
+      { type: "link", text: "Detektiv za bračne prevare i proveru neverstva", href: "/detektiv-za-bracne-prevare" },
+      { type: "link", text: "Okvirne cene detektivskih usluga", href: "/cenovnik" },
+      { type: "link", text: "Da li je legalno angažovati detektiva i pratiti supružnika", href: "/blog/da-li-je-legalno-angazovati-privatnog-detektiva" },
+    ],
+    faqs: [
+      { q: "Da li snimak ili poruke koje sam našao u partnerovom telefonu mogu da se koriste?", a: "To je rizično. Pristup tuđem uređaju bez pristanka može da bude nezakonit, a dokaz pribavljen na takav način sud može da odbaci. Pre bilo čega posavetujte se sa advokatom." },
+      { q: "Mogu li sam da pratim partnera i fotografišem ga?", a: "Možete da zapišete ono što sami vidite, ali sistematsko praćenje je posao za detektiva. Samostalno praćenje se brzo primeti i retko daje upotrebljiv materijal." },
+    ],
+  },
+
   {
     slug: "znakovi-da-vas-partner-vara",
     title: "Kako prepoznati da vas partner vara: 12 znakova i šta dalje",
@@ -77,6 +132,7 @@ export const posts: Post[] = [
       { type: "p", text: "Nakon poverljivog razgovora definišu se termini i lokacije od interesa. Sledi diskretno praćenje i opservacija, uz foto i video dokumentovanje kretanja i kontakata, i po potrebi identifikacija treće osobe. Sve se radi u okviru Zakona o detektivskoj delatnosti." },
       { type: "p", text: "Na kraju dobijate pisani izveštaj sa hronologijom i priloženim materijalom, sačinjen tako da bude upotrebljiv u razgovoru sa advokatom i, ako do toga dođe, kao dokaz u brakorazvodnoj parnici. Poligrafsko testiranje se koristi kada nema drugih dokaza, a partner tvrdi da je nevin." },
       { type: "p", text: "Ako prepoznajete više znakova sa ove liste, ne morate sami da nosite neizvesnost. Pozovite i opišite situaciju – dobićete iskrenu procenu da li i kako provera ima smisla u vašem slučaju." },
+      { type: "link", text: "Kako dokazati prevaru u braku: šta je dozvoljeno, a šta ne", href: "/blog/kako-dokazati-prevaru-u-braku" },
     ],
     faqs: [
       { q: "Da li smem sam da pratim partnera?", a: "Praćenje na javnim površinama nije zabranjeno, ali postavljanje uređaja za praćenje na tuđi telefon ili automobil i pristup tuđim nalozima jesu. Zbog toga i zbog rizika od otkrivanja, bolje je da to radi licencirani detektiv." },
@@ -89,7 +145,7 @@ export const posts: Post[] = [
     title: "Koliko košta privatni detektiv u Srbiji (2026)",
     metaTitle: "Cena privatnog detektiva u Srbiji 2026 | Marinković",
     metaDescription:
-      "Kako se formira cena detektivskih usluga: praćenje po danu ili satu, poslovne provere, poligraf i forenzika. Šta utiče na cenu i kako izbeći skrivene troškove.",
+      "Okvirne cene detektiva: praćenje 25–35 € po satu, poligraf od 150 €, poslovne provere od 250 €. Šta utiče na cenu i kako izbeći skrivene troškove.",
     excerpt:
       "Zašto ne postoji jedna cena za „detektiva”, kako se obračunava praćenje, koliko koštaju provere, poligraf i debagovanje i na šta da obratite pažnju u ponudi.",
     date: "2026-02-18",
@@ -98,6 +154,18 @@ export const posts: Post[] = [
     body: [
       { type: "p", text: "Prvo pitanje koje klijenti postave je „koliko to košta”. Pošten odgovor je: zavisi od posla. „Detektiv” nije jedna usluga – praćenje partnera, provera firme pre ugovora, poligraf i pretraga kancelarije na prisluškivače su potpuno različiti zadaci, sa različitom cenom." },
       { type: "p", text: "Ono što možete da očekujete je da pre početka dobijete okvirnu ponudu sa jasnim obimom, a ne otvoreni račun. U nastavku je kako se cena obično formira po vrsti posla." },
+
+      { type: "h2", text: "Okvirne cene u evrima" },
+      { type: "ul", items: [
+        "Porodične i partnerske istrage: od 150 €",
+        "Praćenje i opservacija lica: 25–35 € po satu",
+        "Poligrafsko testiranje: od 150 €",
+        "Detekcija prislušnih i GPS uređaja: od 200 €",
+        "Poslovne istrage i provere: od 250 €",
+        "Digitalna forenzika i OSINT: od 200 €",
+      ]},
+      { type: "p", text: "Ovo su orijentacione cene. Tačna ponuda zavisi od obima posla i dobija se posle razgovora." },
+      { type: "link", text: "Pogledajte ceo cenovnik", href: "/cenovnik" },
 
       { type: "h2", text: "Praćenje i opservacija" },
       { type: "p", text: "Ovo je najčešća usluga kod sumnje u neverstvo i kod kontrole zaposlenih. Obračunava se po danu ili po satu angažovanja tima, a na cenu utiču:" },
