@@ -10,9 +10,47 @@ import { Icon } from "@/components/ui/Icon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ServiceCard } from "@/components/sections/ServiceCard";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { locationBusinessSchema, faqSchema } from "@/lib/schema";
+
+function renderExtra(
+  sections: NonNullable<Location["extraSections"]>,
+  isHq?: boolean
+) {
+  return sections.map((sec, i) => (
+    <Section
+      key={sec.title}
+      tone={i % 2 === 0 ? "white" : "paper"}
+      containerSize="narrow"
+    >
+      <div className="rich">
+        <h2>{sec.title}</h2>
+        {sec.paragraphs.map((p, j) => (
+          <p key={j}>{p}</p>
+        ))}
+        {sec.bullets && (
+          <ul>
+            {sec.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {isHq && sec.title.startsWith("Cena") && (
+        <p className="mt-4 text-sm">
+          <Link
+            href="/blog/koliko-kosta-privatni-detektiv-u-srbiji"
+            className="font-semibold text-gold underline underline-offset-4"
+          >
+            Koliko košta privatni detektiv u Srbiji
+          </Link>
+        </p>
+      )}
+    </Section>
+  ));
+}
 
 export function LocationTemplate({ location }: { location: Location }) {
   const path = locationPath(location.slug);
@@ -20,6 +58,10 @@ export function LocationTemplate({ location }: { location: Location }) {
     .map((s) => getService(s))
     .filter((s): s is NonNullable<ReturnType<typeof getService>> => Boolean(s));
   const others = locations.filter((l) => l.slug !== location.slug);
+
+  const extras = location.extraSections ?? [];
+  const beforeSections = extras.filter((e) => e.placement === "before-services");
+  const afterSections = extras.filter((e) => e.placement !== "before-services");
 
   const metaDesc = `Privatni detektiv ${location.name}: diskretne istrage bračnih prevara i neverstva, praćenje i opservacija, poligraf i poslovne provere. Izlazak na teren ${location.inLoc} i okolini.`;
 
@@ -45,7 +87,7 @@ export function LocationTemplate({ location }: { location: Location }) {
           />
           <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-bright">
             <Icon name="map" size={15} />
-            {location.region} · sedište Beograd
+            {location.isHq ? "Sedište agencije" : `${location.region} · sedište Beograd`}
           </p>
           <h1 className="mt-5 max-w-3xl text-4xl font-bold sm:text-5xl">
             Privatni detektiv {location.name}
@@ -82,13 +124,19 @@ export function LocationTemplate({ location }: { location: Location }) {
               <div>
                 <dt className="text-muted">Područje rada</dt>
                 <dd className="font-semibold text-ink">
-                  {location.name} i {location.region}
+                  {location.isHq
+                    ? "Grad Beograd i okolina"
+                    : `${location.name} i ${location.region}`}
                 </dd>
               </div>
               <div>
-                <dt className="text-muted">Od Beograda</dt>
+                <dt className="text-muted">
+                  {location.isHq ? "Sedište" : "Od Beograda"}
+                </dt>
                 <dd className="font-semibold text-ink">
-                  ~{location.distanceKm} km · izlazak na teren 24–48h
+                  {location.isHq
+                    ? "Beograd · izlazak na teren istog dana"
+                    : `~${location.distanceKm} km · izlazak na teren 24–48h`}
                 </dd>
               </div>
               <div>
@@ -113,13 +161,30 @@ export function LocationTemplate({ location }: { location: Location }) {
         </div>
       </Section>
 
+      {/* Beograd: postupak + dodatne sekcije pre usluga */}
+      {location.isHq && (
+        <Section tone="paper">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            Kako izgleda saradnja
+          </h2>
+          <p className="mt-3 max-w-2xl text-muted">
+            Šest koraka od prvog poziva do izveštaja. Sedište je u Beogradu,
+            pa prvi razgovor može da bude telefonom ili uživo.
+          </p>
+          <div className="mt-8">
+            <ProcessSteps tone="dark" />
+          </div>
+        </Section>
+      )}
+      {renderExtra(beforeSections, location.isHq)}
+
       {/* Usluge u gradu */}
       <Section tone="paper">
         <h2 className="font-display text-2xl font-bold sm:text-3xl">
           Detektivske usluge {location.inLoc}
         </h2>
         <p className="mt-3 max-w-2xl text-muted">
-          Najčešće tražene usluge u {location.ofCity}. Ceo spektar dostupan je i
+          Najčešće tražene usluge {location.inLoc}. Ceo spektar dostupan je i
           na ovoj lokaciji.
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -147,7 +212,9 @@ export function LocationTemplate({ location }: { location: Location }) {
         </div>
         <div className="mt-6 rounded-2xl border border-line bg-paper p-6">
           <h3 className="font-display text-base font-bold">
-            Mesta koja pokrivamo iz istog tima
+            {location.isHq
+              ? "Beogradske opštine koje pokrivamo"
+              : "Mesta koja pokrivamo iz istog tima"}
           </h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {location.nearby.map((town) => (
@@ -161,6 +228,9 @@ export function LocationTemplate({ location }: { location: Location }) {
           </ul>
         </div>
       </Section>
+
+      {/* Dodatne sekcije (Beograd) – posle pokrivanja */}
+      {renderExtra(afterSections, location.isHq)}
 
       {/* FAQ */}
       <Section tone="paper" containerSize="narrow">

@@ -47,7 +47,13 @@ export default function LokacijePage() {
           title="Beograd"
           description="Najveći deo slučajeva vodi se u Beogradu i okolini – od provere neverstva i porodičnih sporova do poslovnih istraga, tehničkog kontra-nadzora i digitalne forenzike. Za Beograd tim je na terenu istog dana."
         />
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <Link
+            href="/privatni-detektiv-beograd"
+            className="text-sm font-semibold text-gold underline underline-offset-4"
+          >
+            Privatni detektiv Beograd
+          </Link>
           <Link
             href="/kontakt"
             className="text-sm font-semibold text-gold underline underline-offset-4"
@@ -77,7 +83,9 @@ export default function LokacijePage() {
                 Privatni detektiv {l.name}
               </h2>
               <p className="mt-1 text-sm text-muted">
-                {l.region} · ~{l.distanceKm} km od Beograda
+                {l.isHq
+                  ? "Sedište agencije"
+                  : `${l.region} · ~${l.distanceKm} km od Beograda`}
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold">
                 Pogledajte

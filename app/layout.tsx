@@ -7,7 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/analytics/Analytics";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { organizationSchema, websiteSchema } from "@/lib/schema";
+import { organizationSchema, ownerSchema, websiteSchema } from "@/lib/schema";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -85,6 +85,7 @@ export default function RootLayout({
       <body>
         <Analytics />
         <JsonLd data={organizationSchema()} />
+        <JsonLd data={ownerSchema()} />
         <JsonLd data={websiteSchema()} />
         <a
           href="#sadrzaj"

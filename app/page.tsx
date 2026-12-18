@@ -12,6 +12,7 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { ServiceCard } from "@/components/sections/ServiceCard";
+import { OwnerCard } from "@/components/sections/OwnerCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -19,7 +20,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { formatDate } from "@/lib/utils";
 
 const homeTitle =
-  "Privatni detektiv Marinković | Detektivska agencija za bračne prevare i istrage";
+  "Privatni detektiv Marinković | Agencija u Beogradu i Srbiji";
 
 export const metadata: Metadata = {
   title: homeTitle,
@@ -89,6 +90,15 @@ export default function HomePage() {
               <p className="mt-4 text-sm text-white/55">
                 Prvi razgovor je besplatan i bez obaveze · {site.responseTime}
               </p>
+              <p className="mt-2 text-sm text-white/55">
+                Sedište u Beogradu, rad u celoj Srbiji ·{" "}
+                <Link
+                  href="/privatni-detektiv-beograd"
+                  className="underline underline-offset-4 hover:text-white"
+                >
+                  privatni detektiv Beograd
+                </Link>
+              </p>
             </div>
 
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/15 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)]">
@@ -121,6 +131,8 @@ export default function HomePage() {
           </dl>
         </Container>
       </section>
+
+      <OwnerCard tone="white" compact />
 
       {/* ─── Bračne prevare (izdvojena, glavna usluga) ────────────────────── */}
       <Section tone="paper">
@@ -390,14 +402,15 @@ export default function HomePage() {
           </Button>
         </div>
         <div className="mt-8 flex flex-wrap gap-2.5">
-          <span className="rounded-full border border-gold/40 bg-gold/15 px-4 py-2 text-sm font-semibold text-gold-bright">
-            Detektivska agencija Beograd
-          </span>
           {locations.map((l) => (
             <Link
               key={l.slug}
               href={locationPath(l.slug)}
-              className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:border-gold/40 hover:text-white"
+              className={
+                l.isHq
+                  ? "rounded-full border border-gold/40 bg-gold/15 px-4 py-2 text-sm font-semibold text-gold-bright transition-colors hover:bg-gold/25"
+                  : "rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:border-gold/40 hover:text-white"
+              }
             >
               Detektivska agencija {l.name}
             </Link>

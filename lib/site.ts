@@ -42,8 +42,29 @@ export const site = {
   responseTime: "Odgovor na upit u roku od nekoliko sati",
   founded: "2009",
 
-  // Koristi se u structured data (sameAs) – dopuniti stvarnim profilima
+  // Profili same firme (Facebook, Instagram, Google Business...) – koristi se kao sameAs organizacije.
+  // LinkedIn vlasnika je u `owner.linkedin` (sameAs osobe).
   social: [] as string[],
+
+  // Vlasnik / vodeći detektiv – za Person schema i stranicu O nama
+  // Ako se sajt preda drugom korisniku, dovoljno je izmeniti ovaj blok (i `name`/`shortName` gore).
+  owner: {
+    name: "Dejan Marinković",
+    jobTitle: "Privatni detektiv",
+    linkedin: "https://www.linkedin.com/in/dejan-marinkovic-8b124428b",
+    /** Putanja fotografije iz /public (npr. "/dejan-marinkovic.jpg"); bez nje kartica se prikazuje bez slike. */
+    photo: "/dejan-marinkovic.jpg" as string | undefined,
+    headline:
+      "Penzionisani pukovnik policije, bivši načelnik službe u Upravi kriminalističke policije MUP-a Srbije",
+    summary:
+      "Više od 25 godina operativnog iskustva u kriminalističkim istragama, obaveštajnoj analizi i istragama organizovanog kriminala.",
+    credentials: [
+      "Penzionisani pukovnik policije",
+      "Bivši načelnik službe, Uprava kriminalističke policije MUP-a Srbije",
+      "Licencirani privatni detektiv",
+      "Certified Protection Officer",
+    ],
+  },
 } as const;
 
 // ─── Glavna navigacija ──────────────────────────────────────────────────────

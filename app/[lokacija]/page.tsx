@@ -34,7 +34,9 @@ export async function generateMetadata({
 
   return pageMeta({
     title: `Privatni detektiv ${location.name} | Detektivska agencija Marinković`,
-    description: `Privatni detektiv ${location.name} – diskretne istrage bračnih prevara i neverstva, praćenje i opservacija lica, poligrafsko testiranje, poslovne provere i digitalna forenzika. Izlazak na teren ${location.inLoc} i okolini, za fizička i pravna lica.`,
+    description: location.isHq
+      ? "Privatni detektiv Beograd: bračne prevare, praćenje i opservacija, poligraf, poslovne provere i digitalna forenzika. Sedište u Beogradu, izlazak na teren istog dana."
+      : `Privatni detektiv ${location.name} – diskretne istrage bračnih prevara i neverstva, praćenje i opservacija lica, poligrafsko testiranje, poslovne provere i digitalna forenzika. Izlazak na teren ${location.inLoc} i okolini, za fizička i pravna lica.`,
     path: locationPath(location.slug),
     absoluteTitle: true,
   });

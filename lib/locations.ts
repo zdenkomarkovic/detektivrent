@@ -33,9 +33,119 @@ export interface Location {
   /** Manja mesta koja se pokrivaju iz istog čvorišta */
   nearby: string[];
   faqs: LocationFaq[];
+  /** Sedište agencije (Beograd) – drugačiji tekstovi u šablonu */
+  isHq?: boolean;
+  /** Dodatne sekcije (samo za Beograd) – naslov + pasusi */
+  extraSections?: {
+    title: string;
+    paragraphs: string[];
+    bullets?: string[];
+    /** gde se prikazuje; podrazumevano posle pokrivanja */
+    placement?: "before-services" | "after-coverage";
+  }[];
 }
 
 export const locations: Location[] = [
+  {
+    slug: "beograd",
+    name: "Beograd",
+    inLoc: "u Beogradu",
+    ofCity: "Beograda",
+    region: "Grad Beograd",
+    distanceKm: 0,
+    isHq: true,
+    courts:
+      "Osnovni sudovi (Prvi, Drugi, Treći), Viši sud i Privredni sud u Beogradu",
+    highlightServices: [
+      "porodicne-i-partnerske-istrage",
+      "pracenje-i-opservacija",
+      "poligrafsko-testiranje",
+      "digitalna-forenzika-i-osint",
+    ],
+    intro: [
+      "Beograd je sedište naše agencije i grad u kome vodimo najveći broj slučajeva. Najčešći razlog angažovanja je sumnja u bračnu prevaru, a odmah zatim porodični sporovi, poslovne provere, poligrafsko testiranje i digitalna forenzika. Pošto smo u Beogradu, nema putnih troškova, a tim je na terenu istog dana kada je to potrebno.",
+      "Prvi korak je poverljiv razgovor u kome opisujete situaciju. Dobijate iskrenu procenu da li istraga ima smisla, plan rada i ponudu sa cenom pre potpisivanja ugovora. Sav rad je u skladu sa Zakonom o detektivskoj delatnosti, a dokumentacija je pripremljena tako da može da se koristi pred sudom.",
+    ],
+    coverage: [
+      "Beograd pokrivamo na svim gradskim opštinama, od centra (Stari grad, Vračar, Savski venac) i Novog Beograda i Zemuna, do Zvezdare, Voždovca, Palilule, Čukarice i Rakovice, kao i prigradskih opština. Za praćenje koristimo rotaciju lica i vozila, jer u gustom saobraćaju i na mostovima i obilaznicama jedan automobil lako postaje primetan.",
+      "Pokrivamo i okolinu Beograda: Pančevo, Smederevo, Sremsku Mitrovicu i ostala mesta u radijusu od oko sat vremena vožnje. Dokaze pripremamo tako da budu upotrebljivi pred beogradskim sudovima, ali i pred sudovima u drugim gradovima.",
+    ],
+    nearby: [
+      "Stari grad",
+      "Vračar",
+      "Savski venac",
+      "Novi Beograd",
+      "Zemun",
+      "Zvezdara",
+      "Voždovac",
+      "Palilula",
+      "Čukarica",
+      "Rakovica",
+      "Surčin",
+      "Obrenovac",
+      "Lazarevac",
+      "Mladenovac",
+      "Grocka",
+      "Barajevo",
+      "Sopot",
+    ],
+    extraSections: [
+      {
+        title: "Šta najčešće radimo u Beogradu",
+        placement: "before-services",
+        paragraphs: [
+          "Slučajevi u Beogradu najčešće spadaju u jednu od ovih grupa:",
+        ],
+        bullets: [
+          "provera neverstva sa foto i video dokazima za brakorazvodnu parnicu",
+          "utvrđivanje činjenica u sporovima oko starateljstva i viđanja dece",
+          "provera poslovnih partnera, kupaca i dobavljača pre ugovora",
+          "otkrivanje zloupotreba u firmi, uz poligrafsko testiranje po potrebi",
+          "pregled prostorija i vozila na prislušne uređaje i GPS lokatore",
+          "forenzika telefona i računara i vraćanje obrisanih podataka",
+        ],
+      },
+      {
+        title: "Kako praćenje izgleda u gradu ovakve veličine",
+        placement: "after-coverage",
+        paragraphs: [
+          "U Beogradu se lica kreću između opština, mostova i obilaznice, pa praćenje planiramo unapred: prvo upoznajemo rutine lica, vreme i mesta kretanja, a tek onda biramo veličinu tima i broj vozila. Jedan automobil koji predugo prati istu osobu se primeti, zato menjamo vozila i lica u ekipi.",
+          "Iz tog razloga prvi razgovor ne služi samo za ugovaranje cene. U njemu procenjujemo da li je istraga izvodljiva i koliko dana na terenu je realno potrebno.",
+        ],
+      },
+      {
+        title: "Cena detektiva u Beogradu",
+        placement: "after-coverage",
+        paragraphs: [
+          "Cena zavisi od vrste usluge, broja dana na terenu, veličine tima i složenosti slučaja. Po pravilu se računa po danu ili satu praćenja, dok poligrafsko testiranje i provere imaju drugačiji obračun. Pošto je sedište u Beogradu, ne plaćate putne troškove.",
+          "Pre početka rada dobijate ponudu sa jasno navedenom cenom, bez skrivenih troškova. Više o tome pročitajte u našem tekstu o ceni detektiva u Srbiji ili nas pozovite za okvirnu procenu.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Koliko brzo možete da krenete sa radom u Beogradu?",
+        a: "Prvi razgovor je obično isti dan. Za hitne situacije tim izlazi na teren istog dana, a inače po dogovoru, kada uskladimo termine sa navikama lica koje se prati.",
+      },
+      {
+        q: "Da li se u Beogradu naplaćuju putni troškovi?",
+        a: "Ne. Sedište agencije je u Beogradu, pa za slučajeve u Beogradu nema posebne naknade za putovanje.",
+      },
+      {
+        q: "Koliko košta privatni detektiv u Beogradu?",
+        a: "Cena zavisi od usluge, broja dana na terenu i veličine tima. Posle prvog razgovora dobijate ponudu sa jasnom cenom pre potpisivanja ugovora.",
+      },
+      {
+        q: "Da li dokazi koje prikupi detektiv mogu da se koriste pred beogradskim sudom?",
+        a: "Da, ako su prikupljeni zakonitim metodama. Izveštaj sa foto i video dokumentacijom i hronologijom pripremamo tako da advokat može da ga priloži u postupku.",
+      },
+      {
+        q: "Radite li i van Beograda?",
+        a: "Da, radimo na teritoriji cele Srbije. Okolna mesta kao što su Pančevo, Smederevo i Sremska Mitrovica pokrivamo brzo, a za udaljenije gradove putni trošak je unapred iskazan u ponudi.",
+      },
+    ],
+  },
+
   {
     slug: "novi-sad",
     name: "Novi Sad",

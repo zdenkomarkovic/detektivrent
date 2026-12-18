@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 
 const ORG_ID = `${SITE_URL}/#organizacija`;
 const WEBSITE_ID = `${SITE_URL}/#sajt`;
+const OWNER_ID = `${SITE_URL}/#vlasnik`;
 
 /** Osnovni podaci o firmi – ProfessionalService (detektivska agencija). */
 export function organizationSchema() {
@@ -46,8 +47,32 @@ export function organizationSchema() {
         closes: "23:59",
       },
     ],
+    founder: { "@id": OWNER_ID },
     knowsLanguage: ["sr", "en"],
     ...(site.social.length > 0 ? { sameAs: site.social } : {}),
+  };
+}
+
+/** Vlasnik / vodeći detektiv – povezan sa organizacijom i LinkedIn profilom. */
+export function ownerSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": OWNER_ID,
+    name: site.owner.name,
+    jobTitle: site.owner.jobTitle,
+    url: `${SITE_URL}/o-nama`,
+    description: `${site.owner.headline}. ${site.owner.summary}`,
+    worksFor: { "@id": ORG_ID },
+    sameAs: [site.owner.linkedin],
+    ...(site.owner.photo ? { image: `${SITE_URL}${site.owner.photo}` } : {}),
+    knowsAbout: [
+      "kriminalističke istrage",
+      "obaveštajna analiza",
+      "istrage bračnih prevara",
+      "korporativne istrage",
+      "OSINT",
+    ],
   };
 }
 

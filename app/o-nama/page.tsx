@@ -4,6 +4,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Icon } from "@/components/ui/Icon";
+import { OwnerCard } from "@/components/sections/OwnerCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMeta({
@@ -46,7 +47,7 @@ export default function ONamaPage() {
             Detektivska agencija koja radi tiho, a govori činjenicama
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-white/75">
-            Agenciju vodi privatni detektiv Marinković, sa više od 25 godina
+            Agenciju vodi privatni detektiv {site.owner.name}, sa više od 25 godina
             iskustva u ozbiljnim bezbednosnim i istražnim poslovima – od
             istraga bračnih prevara i porodičnih sporova do poslovnih provera.
             Radimo na celoj teritoriji Srbije, a po dogovoru i u regionu.
@@ -174,7 +175,9 @@ export default function ONamaPage() {
         </div>
       </Section>
 
-      <Section tone="paper">
+      <OwnerCard tone="paper" />
+
+      <Section tone="white">
         <SectionHeading
           eyebrow="Naše vrednosti"
           title="Četiri pravila kojih se držimo"
