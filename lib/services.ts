@@ -59,7 +59,7 @@ export const services: Service[] = [
     title: "Porodične i partnerske istrage – vernost, starateljstvo i zaštita porodice",
     metaTitle: "Porodične i partnerske istrage | Detektiv Marinković",
     metaDescription:
-      "Diskretne porodične i partnerske istrage: provera nove osobe u životu partnera ili roditelja, dokazi za spor o starateljstvu, zaštita dece i starijih članova porodice.",
+      "Diskretne porodične i partnerske istrage: provera nove osobe u životu partnera, dokazi za spor o starateljstvu, zaštita dece i starijih članova porodice.",
     summary:
       "Diskretne provere u vezi, braku i porodici – od nove osobe u životu partnera do dokaza za spor o deci.",
     icon: "family",
@@ -106,9 +106,9 @@ export const services: Service[] = [
     slug: "pracenje-i-opservacija",
     name: "Praćenje i opservacija lica",
     title: "Praćenje i opservacija lica – diskretno terensko praćenje",
-    metaTitle: "Praćenje i opservacija lica | Detektivsko praćenje | Marinković",
+    metaTitle: "Detektivsko praćenje i opservacija lica | Marinković",
     metaDescription:
-      "Profesionalno diskretno praćenje i opservacija lica na terenu. Rotacija tima i vozila, foto i video dokumentacija kretanja, precizna hronologija. Fizička i pravna lica.",
+      "Diskretno praćenje i opservacija lica na terenu. Rotacija tima i vozila, foto i video dokumentacija kretanja, precizna hronologija. Fizička i pravna lica.",
     summary:
       "Profesionalno terensko praćenje uz rotaciju tima i vozila i preciznu foto/video dokumentaciju kretanja.",
     icon: "eye",
@@ -151,9 +151,9 @@ export const services: Service[] = [
     slug: "poligrafsko-testiranje",
     name: "Poligrafsko testiranje",
     title: "Poligrafsko testiranje – ispitivanje na detektoru laži",
-    metaTitle: "Poligrafsko testiranje (detektor laži) | Cena i termin | Marinković",
+    metaTitle: "Poligrafsko testiranje (detektor laži) | Cena | Marinković",
     metaDescription:
-      "Poligrafsko testiranje kod iskusnog ispitivača – provera vernosti, krađe u firmi, provera zaposlenih i svedoka. Diskretno, po standardizovanoj metodologiji, sa pisanim nalazom.",
+      "Poligrafsko testiranje kod iskusnog ispitivača: provera vernosti, krađe u firmi, zaposlenih i svedoka. Diskretno, standardizovana metodologija, pisani nalaz.",
     summary:
       "Ispitivanje na poligrafu po standardizovanoj metodologiji – za privatne sumnje i za proveru u firmi.",
     icon: "polygraph",
@@ -200,9 +200,9 @@ export const services: Service[] = [
     slug: "poslovne-istrage-i-provere",
     name: "Poslovne istrage i provere",
     title: "Poslovne istrage i provere – due diligence i provera partnera",
-    metaTitle: "Poslovne istrage i provere partnera | Due diligence | Marinković",
+    metaTitle: "Poslovne istrage i provera partnera | Marinković",
     metaDescription:
-      "Provera poslovnih partnera, kupaca i dobavljača, otkrivanje prevara i zloupotreba u firmi, provera zaposlenih i konkurencije. Diskretno, sa jasnim izveštajem za odlučivanje.",
+      "Provera poslovnih partnera, kupaca i dobavljača, otkrivanje prevara i zloupotreba u firmi, provera zaposlenih. Diskretno, sa jasnim izveštajem.",
     summary:
       "Provera partnera, kupaca i zaposlenih, otkrivanje internih prevara i zaštita firme od rizika.",
     icon: "briefcase",
@@ -245,9 +245,9 @@ export const services: Service[] = [
     slug: "usluge-za-advokatske-kancelarije",
     name: "Usluge za advokatske kancelarije",
     title: "Detektivske usluge za advokatske kancelarije",
-    metaTitle: "Detektiv za advokatske kancelarije | Prikupljanje dokaza | Marinković",
+    metaTitle: "Detektiv za advokatske kancelarije | Marinković",
     metaDescription:
-      "Podrška advokatima u parničnim, krivičnim i porodičnim postupcima: prikupljanje dokaza, pronalaženje i provera svedoka, uručenje pismena, provera navoda suprotne strane.",
+      "Podrška advokatima u parničnim, krivičnim i porodičnim postupcima: prikupljanje dokaza, pronalaženje i provera svedoka, uručenje pismena.",
     summary:
       "Terenska i istražna podrška advokatima – dokazi, svedoci, uručenja i provera navoda suprotne strane.",
     icon: "scale",
@@ -289,7 +289,7 @@ export const services: Service[] = [
     slug: "bezbednosni-konsalting",
     name: "Bezbednosni konsalting i analiza rizika",
     title: "Bezbednosni konsalting i analiza rizika",
-    metaTitle: "Bezbednosni konsalting i analiza rizika | Procena pretnji | Marinković",
+    metaTitle: "Bezbednosni konsalting i analiza rizika | Marinković",
     metaDescription:
       "Procena bezbednosnih rizika za pojedince, porodice i firme: analiza pretnji, ranjivosti objekata i procesa, plan mera zaštite i provera sprovođenja.",
     summary:
@@ -333,7 +333,7 @@ export const services: Service[] = [
     slug: "digitalna-forenzika-i-osint",
     name: "Digitalna forenzika i OSINT analiza",
     title: "Digitalna forenzika i OSINT analiza",
-    metaTitle: "Digitalna forenzika i OSINT analiza | Dokazi sa uređaja | Marinković",
+    metaTitle: "Digitalna forenzika i OSINT analiza | Marinković",
     metaDescription:
       "Forenzička analiza telefona i računara, izvlačenje i očuvanje digitalnih dokaza, OSINT analiza otvorenih izvora, povezivanje profila, brojeva i lokacija.",
     summary:
@@ -378,7 +378,7 @@ export const services: Service[] = [
     slug: "detekcija-prisluskivaca-i-gps",
     name: "Detekcija prislušnih i GPS uređaja",
     title: "Detekcija prislušnih uređaja i GPS lokatora (debagovanje)",
-    metaTitle: "Detekcija prisluškivača i GPS uređaja | Debagovanje | Marinković",
+    metaTitle: "Detekcija prisluškivača i GPS uređaja | Marinković",
     metaDescription:
       "Pretraga prostorija, vozila i uređaja na prisluškivače, skrivene kamere i GPS lokatore. Profesionalna oprema, RF analiza, fizički pregled i pisani nalaz.",
     summary:
@@ -423,7 +423,7 @@ export const services: Service[] = [
     slug: "zastita-i-pomoc-porodici",
     name: "Zaštita i pomoć porodici",
     title: "Zaštita i pomoć porodici – deca, tinejdžeri i ranjivi članovi",
-    metaTitle: "Zaštita porodice | Provera društva deteta i tinejdžera | Marinković",
+    metaTitle: "Zaštita porodice i provera društva deteta | Marinković",
     metaDescription:
       "Diskretna pomoć porodici: provera društva i aktivnosti deteta, sumnja na drogu ili sektu, zaštita starijih od prevaranata, kontrola nege i staranja.",
     summary:
@@ -467,9 +467,9 @@ export const services: Service[] = [
     slug: "potraga-za-nestalim-licima",
     name: "Potraga za nestalim licima",
     title: "Potraga za nestalim licima i pronalaženje osoba",
-    metaTitle: "Potraga za nestalim licima | Pronalaženje osoba | Detektiv Marinković",
+    metaTitle: "Potraga za nestalim licima | Detektiv Marinković",
     metaDescription:
-      "Pronalaženje nestalih i osoba sa kojima je prekinut kontakt: pobegli tinejdžeri, dužnici, biološki roditelji, izgubljeni srodnici i svedoci. Brza reakcija, rad uz policiju.",
+      "Pronalaženje nestalih i osoba sa kojima je prekinut kontakt: pobegli tinejdžeri, dužnici, srodnici i svedoci. Brza reakcija, rad uz policiju.",
     summary:
       "Pronalaženje nestalih osoba, dužnika i izgubljenih srodnika – brza reakcija i rad paralelno sa policijom.",
     icon: "searchPerson",
@@ -511,9 +511,9 @@ export const services: Service[] = [
     slug: "povratak-izbrisanih-podataka",
     name: "Povraćaj izbrisanih podataka",
     title: "Povraćaj izbrisanih podataka sa telefona, računara i medija",
-    metaTitle: "Povraćaj izbrisanih podataka | Poruke, slike, dokumenti | Marinković",
+    metaTitle: "Povraćaj izbrisanih podataka | Marinković",
     metaDescription:
-      "Vraćanje obrisanih poruka, fotografija, poziva i dokumenata sa telefona, računara, memorijskih kartica i diskova. Forenzički pristup uz očuvanje dokazne vrednosti.",
+      "Vraćanje obrisanih poruka, fotografija, poziva i dokumenata sa telefona, računara i diskova. Forenzički pristup uz očuvanje dokazne vrednosti.",
     summary:
       "Vraćanje obrisanih poruka, slika, poziva i dokumenata uz očuvanje njihove dokazne vrednosti.",
     icon: "dataRecovery",
@@ -555,7 +555,7 @@ export const services: Service[] = [
     slug: "proganjanje-i-uhodjenje",
     name: "Razotkrivanje proganjanja i uhođenja",
     title: "Razotkrivanje proganjanja i uhođenja (stalking)",
-    metaTitle: "Uhođenje i proganjanje (stalking) | Identifikacija i dokazi | Marinković",
+    metaTitle: "Uhođenje i proganjanje (stalking) | Marinković",
     metaDescription:
       "Identifikacija osobe koja vas uhodi, prati ili preti (uživo ili onlajn), prikupljanje dokaza o proganjanju i priprema materijala za policiju i sud.",
     summary:
@@ -599,7 +599,7 @@ export const services: Service[] = [
     slug: "provere-podataka-iz-arhiva",
     name: "Provere podataka iz arhiva i evidencija",
     title: "Provere podataka iz arhiva i službenih evidencija",
-    metaTitle: "Provera podataka iz arhiva i evidencija | Detektiv Marinković",
+    metaTitle: "Provera podataka iz arhiva i evidencija | Marinković",
     metaDescription:
       "Provera i prikupljanje podataka iz javnih knjiga, registara i arhiva: imovina, vlasništvo, tereti, sporovi, poslovna istorija i porodično-pravni podaci.",
     summary:
@@ -643,7 +643,7 @@ export const services: Service[] = [
     slug: "potraga-za-vozilima-i-predmetima",
     name: "Potraga za ukradenim vozilima i predmetima",
     title: "Potraga za ukradenim vozilima i vrednim predmetima",
-    metaTitle: "Potraga za ukradenim vozilima i predmetima | Detektiv Marinković",
+    metaTitle: "Potraga za ukradenim vozilima i predmetima | Marinković",
     metaDescription:
       "Pronalaženje ukradenih ili prisvojenih vozila, mašina, plovila i vrednih predmeta, provera VIN i porekla, dokazi za osiguranje i krivičnu prijavu.",
     summary:
@@ -687,9 +687,9 @@ export const services: Service[] = [
     slug: "zastita-intelektualne-svojine",
     name: "Zaštita intelektualne i industrijske svojine",
     title: "Zaštita intelektualne i industrijske svojine",
-    metaTitle: "Zaštita intelektualne svojine | Falsifikati i povrede žiga | Marinković",
+    metaTitle: "Zaštita intelektualne svojine i falsifikati | Marinković",
     metaDescription:
-      "Otkrivanje falsifikata, sive proizvodnje i povrede žiga, patenta i dizajna. Kontrolna kupovina, utvrđivanje izvora robe i dokazi za prekršajni i krivični postupak.",
+      "Otkrivanje falsifikata, sive proizvodnje i povrede žiga, patenta i dizajna. Kontrolna kupovina, utvrđivanje izvora robe i dokazi za postupak.",
     summary:
       "Otkrivanje falsifikata i povrede žiga i patenta – kontrolna kupovina, izvor robe i dokazi za postupak.",
     icon: "idea",
@@ -731,9 +731,9 @@ export const services: Service[] = [
     slug: "tehnicki-kontra-nadzor",
     name: "Tehnički kontra-nadzor (TSCM)",
     title: "Zaštita od špijunaže i tehnički kontra-nadzor (TSCM)",
-    metaTitle: "Tehnički kontra-nadzor TSCM | Zaštita od špijunaže | Marinković",
+    metaTitle: "Tehnički kontra-nadzor (TSCM) | Marinković",
     metaDescription:
-      "TSCM program za firme i pojedince: redovni pregledi prostorija, vozila i uređaja, kontrola pre sastanaka, procedure i obuka za zaštitu poverljivih informacija.",
+      "TSCM program za firme i pojedince: redovni pregledi prostorija, vozila i uređaja, kontrola pre sastanaka i zaštita poverljivih informacija.",
     summary:
       "TSCM program zaštite od špijunaže – redovni pregledi, kontrola pre sastanaka i procedure za tim.",
     icon: "tscm",
@@ -775,9 +775,9 @@ export const services: Service[] = [
     slug: "sluzenje-u-pravnim-procesima",
     name: "Podrška u pravnim procesima",
     title: "Služenje i podrška u pravnim procesima",
-    metaTitle: "Detektivska podrška u sudskim postupcima | Dokazi i svedoci | Marinković",
+    metaTitle: "Detektivska podrška u sudskim postupcima | Marinković",
     metaDescription:
-      "Podrška strankama i advokatima tokom postupka: prikupljanje i dokumentovanje dokaza, pronalaženje i priprema svedoka, uručenje pismena, provera imovine pre izvršenja.",
+      "Podrška strankama i advokatima tokom postupka: prikupljanje dokaza, pronalaženje i priprema svedoka, uručenje pismena, provera imovine.",
     summary:
       "Podrška tokom postupka – dokazi, svedoci, uručenja pismena i provera imovine pre izvršenja.",
     icon: "legal",
@@ -819,9 +819,9 @@ export const services: Service[] = [
     slug: "otisci-prstiju",
     name: "Otisci prstiju i provera identiteta",
     title: "Otisci prstiju – sertifikovano uzimanje otisaka i provera identiteta",
-    metaTitle: "Otisci prstiju | Sertifikovano otiskivanje i provera identiteta | Marinković",
+    metaTitle: "Otisci prstiju – sertifikovano otiskivanje | Marinković",
     metaDescription:
-      "Sertifikovano uzimanje otisaka prstiju za posao, putovanja, imigraciju i proveru kaznene evidencije, uz legalizaciju dokumenata i prevode. Usluga našeg partnera Fingerprint PLUS.",
+      "Sertifikovano uzimanje otisaka prstiju za posao, putovanja, imigraciju i kaznenu evidenciju, uz legalizaciju i prevode. Usluga partnera Fingerprint PLUS.",
     summary:
       "Sertifikovani otisci prstiju za posao, imigraciju i proveru evidencije – preko partnerskog servisa Fingerprint PLUS.",
     icon: "searchPerson",

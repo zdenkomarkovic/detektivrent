@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/metadata";
 import {
   locations,
   getLocation,
+  locationMetaDescription,
   locationPath,
   LOCATION_PREFIX,
 } from "@/lib/locations";
@@ -33,10 +34,13 @@ export async function generateMetadata({
   if (!location) return {};
 
   return pageMeta({
-    title: `Privatni detektiv ${location.name} | Detektivska agencija Marinković`,
+    title:
+      `Privatni detektiv ${location.name} | Detektivska agencija Marinković`.length > 62
+        ? `Privatni detektiv ${location.name} | Agencija Marinković`
+        : `Privatni detektiv ${location.name} | Detektivska agencija Marinković`,
     description: location.isHq
-      ? "Privatni detektiv Beograd: bračne prevare, praćenje i opservacija, poligraf, poslovne provere i digitalna forenzika. Sedište u Beogradu, izlazak na teren istog dana."
-      : `Privatni detektiv ${location.name} – diskretne istrage bračnih prevara i neverstva, praćenje i opservacija lica, poligrafsko testiranje, poslovne provere i digitalna forenzika. Izlazak na teren ${location.inLoc} i okolini, za fizička i pravna lica.`,
+      ? "Privatni detektiv Beograd: bračne prevare, praćenje, poligraf, poslovne provere i digitalna forenzika. Sedište u Beogradu, teren istog dana."
+      : locationMetaDescription(location),
     path: locationPath(location.slug),
     absoluteTitle: true,
   });

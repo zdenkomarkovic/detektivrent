@@ -6,6 +6,9 @@ export const site = {
   shortName: "Detektiv Marinković",
   legalName: "Privatni detektiv Marinković",
   // Kratki slogan koji se pojavljuje u hero sekciji i meta opisima
+  // Kratak opis za meta description (do ~155 karaktera)
+  metaDescription:
+    "Licencirani privatni detektiv sa 25+ godina iskustva: bračne prevare, praćenje, poligraf, poslovne provere i digitalna forenzika. Beograd i cela Srbija.",
   tagline: "Privatni detektiv za bračne prevare, porodične i poslovne istrage",
   description:
     "Licencirani privatni detektiv Marinković sa 25+ godina iskustva u bezbednosnim i istražnim poslovima. Diskretne istrage bračnih prevara i neverstva, praćenje i opservacija lica, poligrafsko testiranje, poslovne provere i digitalna forenzika. Rad za fizička i pravna lica u celoj Srbiji.",

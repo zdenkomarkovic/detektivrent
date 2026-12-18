@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { faqSchema } from "@/lib/schema";
 
 export const metadata = pageMeta({
-  title: "Česta pitanja o angažovanju privatnog detektiva",
+  title: "Česta pitanja o privatnom detektivu",
   description:
     "Da li je legalno, koliko košta, koliko traje istraga, da li se dokazi koriste na sudu i kako izgleda saradnja — odgovori na najčešća pitanja klijenata.",
   path: "/cesta-pitanja",

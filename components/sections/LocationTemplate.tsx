@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Location } from "@/lib/locations";
-import { locations, locationPath } from "@/lib/locations";
+import { locations, locationPath, neighborLocations } from "@/lib/locations";
 import { getService } from "@/lib/services";
 import { site } from "@/lib/site";
 import { Section } from "@/components/ui/Section";
@@ -57,6 +57,7 @@ export function LocationTemplate({ location }: { location: Location }) {
   const highlight = location.highlightServices
     .map((s) => getService(s))
     .filter((s): s is NonNullable<ReturnType<typeof getService>> => Boolean(s));
+  const neighbors = neighborLocations(location.slug);
   const others = locations.filter((l) => l.slug !== location.slug);
 
   const extras = location.extraSections ?? [];
@@ -241,6 +242,32 @@ export function LocationTemplate({ location }: { location: Location }) {
           <FaqAccordion items={location.faqs} />
         </div>
       </Section>
+
+      {/* Obližnji gradovi */}
+      {neighbors.length > 0 && (
+        <Section tone="paper" containerSize="narrow">
+          <h2 className="font-display text-2xl font-bold">
+            Obližnji gradovi koje takođe pokrivamo
+          </h2>
+          <p className="mt-3 text-muted">
+            Lice koje pratite često živi u jednom gradu, a radi ili putuje u
+            drugom. Zato isti tim pokriva i okolne gradove, a rutu planiramo
+            unapred.
+          </p>
+          <ul className="mt-5 flex flex-wrap gap-2.5">
+            {neighbors.map((n) => (
+              <li key={n.slug}>
+                <Link
+                  href={locationPath(n.slug)}
+                  className="inline-flex rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink shadow-soft transition-colors hover:border-gold/40"
+                >
+                  Privatni detektiv {n.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {/* Druge lokacije */}
       <Section tone="white">

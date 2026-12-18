@@ -17,9 +17,9 @@ const PATH = "/detektiv-za-bracne-prevare";
 
 export const metadata = pageMeta({
   title:
-    "Detektiv za bračne prevare | Provera neverstva i dokazi za razvod | Marinković",
+    "Detektiv za bračne prevare | Provera neverstva | Marinković",
   description:
-    "Diskretna provera sumnje u bračnu prevaru: praćenje i opservacija, foto i video dokazi, identifikacija treće osobe i pisani izveštaj upotrebljiv u brakorazvodnoj parnici. Cela Srbija, 0–24h, prvi razgovor besplatan.",
+    "Diskretna provera sumnje u bračnu prevaru: praćenje, foto i video dokazi, identifikacija treće osobe i izveštaj za brakorazvodnu parnicu. Cela Srbija, 0–24h.",
   path: PATH,
   absoluteTitle: true,
 });

@@ -8,9 +8,9 @@ import { OwnerCard } from "@/components/sections/OwnerCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMeta({
-  title: "O nama — detektivska agencija Marinković",
+  title: "O nama — iskustvo i licenca",
   description:
-    "Privatni detektiv Marinković: 25+ godina iskustva u bezbednosnim i istražnim poslovima, bračne prevare, poslovne istrage i OSINT. Licenca, diskrecija i zakonit pristup.",
+    "Privatni detektiv sa 25+ godina iskustva u bezbednosnim i istražnim poslovima: bračne prevare, poslovne istrage i OSINT. Licenca, diskrecija, zakonit pristup.",
   path: "/o-nama",
 });
 

@@ -24,16 +24,16 @@ const homeTitle =
 
 export const metadata: Metadata = {
   title: homeTitle,
-  description: site.description,
+  description: site.metaDescription,
   alternates: { canonical: "/" },
   openGraph: {
     title: homeTitle,
-    description: site.description,
+    description: site.metaDescription,
     url: "/",
     type: "website",
     locale: "sr_RS",
   },
-  twitter: { card: "summary_large_image", title: homeTitle, description: site.description },
+  twitter: { card: "summary_large_image", title: homeTitle, description: site.metaDescription },
 };
 
 const IMG_PRACENJE =

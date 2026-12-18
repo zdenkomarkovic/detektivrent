@@ -9,9 +9,9 @@ import { ServiceCard } from "@/components/sections/ServiceCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMeta({
-  title: "Detektivske usluge — bračne, porodične i poslovne istrage",
+  title: "Detektivske usluge i istrage",
   description:
-    "Kompletan spisak usluga detektivske agencije Marinković: provera neverstva, praćenje i opservacija, poligraf, poslovne provere, digitalna forenzika, detekcija prisluškivača i više. Za fizička i pravna lica.",
+    "Spisak usluga detektivske agencije: provera neverstva, praćenje, poligraf, poslovne provere, forenzika, detekcija prisluškivača. Za fizička i pravna lica.",
   path: "/usluge",
 });
 

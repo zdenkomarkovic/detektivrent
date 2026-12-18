@@ -9,9 +9,10 @@ import { Icon } from "@/components/ui/Icon";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMeta({
-  title: "Gde radimo — privatni detektiv u gradovima Srbije",
+  title: "Privatni detektiv u Srbiji | Beograd, Novi Sad, Niš",
+  absoluteTitle: true,
   description:
-    "Sedište detektivske agencije Marinković je u Beogradu, a na teren izlazimo u Novom Sadu, Nišu, Kragujevcu, Subotici i drugim gradovima Srbije. Pregled lokacija pokrivanja.",
+    "Privatni detektiv u celoj Srbiji: sedište u Beogradu, teren u Novom Sadu, Nišu, Kragujevcu, Subotici i još 17 gradova. Izaberite svoj grad.",
   path: "/lokacije",
 });
 

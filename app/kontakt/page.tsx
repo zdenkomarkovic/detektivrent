@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata = pageMeta({
-  title: "Kontakt — poverljiva konsultacija sa detektivom",
+  title: "Kontakt — poverljiva konsultacija",
   description:
     "Pozovite privatnog detektiva Marinkovića ili pošaljite upit preko forme. Prvi razgovor je besplatan i bez obaveze. Dostupnost 0–24h, cela Srbija.",
   path: "/kontakt",

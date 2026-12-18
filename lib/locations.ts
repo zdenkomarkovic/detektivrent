@@ -898,6 +898,69 @@ export function getLocation(slug: string): Location | undefined {
   return locations.find((l) => l.slug === slug);
 }
 
+const SERVICE_LABELS: Record<string, string> = {
+  "porodicne-i-partnerske-istrage": "provera neverstva",
+  "pracenje-i-opservacija": "praćenje lica",
+  "poligrafsko-testiranje": "poligraf",
+  "poslovne-istrage-i-provere": "poslovne provere",
+  "digitalna-forenzika-i-osint": "digitalna forenzika",
+  "provere-podataka-iz-arhiva": "provere iz arhiva",
+  "usluge-za-advokatske-kancelarije": "podrška advokatima",
+  "detekcija-prisluskivaca-i-gps": "detekcija prisluškivača",
+  "tehnicki-kontra-nadzor": "kontra-nadzor",
+  "potraga-za-nestalim-licima": "potraga za osobama",
+  "zastita-i-pomoc-porodici": "zaštita porodice",
+  "proganjanje-i-uhodjenje": "uhođenje i proganjanje",
+  "bezbednosni-konsalting": "bezbednosni konsalting",
+};
+
+/** Meta description po gradu: usluge i okolna mesta se razlikuju od grada do grada. */
+export function locationMetaDescription(l: Location): string {
+  const labels = l.highlightServices
+    .map((s) => SERVICE_LABELS[s])
+    .filter(Boolean)
+    .slice(0, 2);
+  const list =
+    labels.length > 1
+      ? `${labels.slice(0, -1).join(", ")} i ${labels[labels.length - 1]}`
+      : labels[0] ?? "diskretne istrage";
+  const near = l.nearby[0];
+  return `Privatni detektiv ${l.name}: ${list}. Teren ${l.inLoc} i okolini (${near}). Prvi razgovor besplatan.`;
+}
+
+/** Geografski susedni gradovi (interno povezivanje i korisnost: lice često živi u jednom, a radi u drugom gradu). */
+const NEIGHBORS: Record<string, string[]> = {
+  beograd: ["pancevo", "smederevo", "sremska-mitrovica", "novi-sad"],
+  "novi-sad": ["zrenjanin", "sremska-mitrovica", "subotica", "pancevo"],
+  nis: ["leskovac", "krusevac", "pirot", "jagodina"],
+  kragujevac: ["jagodina", "krusevac", "cacak", "kraljevo"],
+  subotica: ["sombor", "novi-sad", "zrenjanin"],
+  pancevo: ["beograd", "zrenjanin", "smederevo", "pozarevac"],
+  cacak: ["kraljevo", "uzice", "kragujevac", "krusevac"],
+  kraljevo: ["cacak", "krusevac", "novi-pazar", "kragujevac"],
+  "novi-pazar": ["kraljevo", "cacak", "krusevac"],
+  zrenjanin: ["novi-sad", "pancevo", "subotica"],
+  smederevo: ["pozarevac", "beograd", "pancevo"],
+  leskovac: ["nis", "vranje", "pirot"],
+  krusevac: ["kraljevo", "jagodina", "nis", "kragujevac"],
+  vranje: ["leskovac", "nis", "pirot"],
+  valjevo: ["sabac", "uzice", "beograd", "cacak"],
+  sabac: ["valjevo", "sremska-mitrovica", "beograd"],
+  uzice: ["cacak", "valjevo", "kraljevo"],
+  sombor: ["subotica", "novi-sad", "sremska-mitrovica"],
+  pozarevac: ["smederevo", "pancevo", "jagodina", "beograd"],
+  jagodina: ["kragujevac", "krusevac", "pozarevac", "nis"],
+  pirot: ["nis", "leskovac", "vranje"],
+  "sremska-mitrovica": ["sabac", "novi-sad", "beograd"],
+};
+
+/** Obližnji gradovi za dati grad (samo oni koji postoje u listi lokacija). */
+export function neighborLocations(slug: string): Location[] {
+  return (NEIGHBORS[slug] ?? [])
+    .map((s) => getLocation(s))
+    .filter((l): l is Location => Boolean(l));
+}
+
 export const LOCATION_PREFIX = "privatni-detektiv-";
 
 /** Puni URL putanja, npr. "/privatni-detektiv-nis" */

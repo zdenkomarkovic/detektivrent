@@ -7,7 +7,7 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMeta({
-  title: "Kako radimo — postupak detektivske istrage korak po korak",
+  title: "Kako radimo – postupak istrage",
   description:
     "Transparentan postupak: besplatna konsultacija, ponuda sa cenom, ugovor, istraga na terenu, pisani izveštaj sa dokazima i konsultacija o daljim koracima.",
   path: "/kako-radimo",

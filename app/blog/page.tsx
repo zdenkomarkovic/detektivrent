@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMeta({
-  title: "Blog — vodiči o detektivskim istragama, prevarama i pravu",
+  title: "Blog — vodiči o detektivskim istragama",
   description:
     "Praktični tekstovi: znakovi da vas partner vara, koliko košta privatni detektiv, da li je legalno pratiti supružnika i kako izgleda poligrafsko testiranje.",
   path: "/blog",

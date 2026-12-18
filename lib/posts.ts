@@ -26,7 +26,7 @@ export const posts: Post[] = [
   {
     slug: "znakovi-da-vas-partner-vara",
     title: "Kako prepoznati da vas partner vara: 12 znakova i šta dalje",
-    metaTitle: "12 znakova da vas partner vara – i šta da uradite | Detektiv Marinković",
+    metaTitle: "12 znakova da vas partner vara i šta dalje | Marinković",
     metaDescription:
       "Konkretni znakovi neverstva, greške koje ljudi prave dok sami pokušavaju da provere partnera i kako doći do proverljivih dokaza bez svađe i bez rizika.",
     excerpt:
@@ -87,9 +87,9 @@ export const posts: Post[] = [
   {
     slug: "koliko-kosta-privatni-detektiv-u-srbiji",
     title: "Koliko košta privatni detektiv u Srbiji (2026)",
-    metaTitle: "Cena privatnog detektiva u Srbiji 2026 – od čega zavisi | Marinković",
+    metaTitle: "Cena privatnog detektiva u Srbiji 2026 | Marinković",
     metaDescription:
-      "Kako se formira cena detektivskih usluga: praćenje po danu ili satu, poslovne provere, poligraf, forenzika i debagovanje. Šta utiče na cenu i kako izbeći skrivene troškove.",
+      "Kako se formira cena detektivskih usluga: praćenje po danu ili satu, poslovne provere, poligraf i forenzika. Šta utiče na cenu i kako izbeći skrivene troškove.",
     excerpt:
       "Zašto ne postoji jedna cena za „detektiva”, kako se obračunava praćenje, koliko koštaju provere, poligraf i debagovanje i na šta da obratite pažnju u ponudi.",
     date: "2026-02-18",
@@ -140,9 +140,9 @@ export const posts: Post[] = [
   {
     slug: "da-li-je-legalno-angazovati-privatnog-detektiva",
     title: "Da li je legalno angažovati privatnog detektiva i pratiti supružnika",
-    metaTitle: "Da li je legalno angažovati detektiva i pratiti supružnika | Marinković",
+    metaTitle: "Da li je legalno angažovati detektiva | Marinković",
     metaDescription:
-      "Šta detektiv sme, a šta ne sme po Zakonu o detektivskoj delatnosti, koji dokazi su upotrebljivi na sudu i kako ne napraviti nezakonit dokaz koji šteti vašem slučaju.",
+      "Šta detektiv sme, a šta ne sme po Zakonu o detektivskoj delatnosti, koji dokazi su upotrebljivi na sudu i kako da ne ugrozite razvod.",
     excerpt:
       "Detektivska delatnost je u Srbiji zakonom uređena. Objašnjavamo šta je dozvoljeno, gde su granice i zašto nezakonito pribavljen dokaz može da naškodi baš vama.",
     date: "2026-02-25",
@@ -195,7 +195,7 @@ export const posts: Post[] = [
   {
     slug: "poligrafsko-testiranje-kako-izgleda",
     title: "Poligrafsko testiranje: kako izgleda, koliko traje i da li je pouzdano",
-    metaTitle: "Poligrafsko testiranje – kako izgleda i da li je pouzdano | Marinković",
+    metaTitle: "Poligrafsko testiranje: tok i pouzdanost | Marinković",
     metaDescription:
       "Kako teče ispitivanje na poligrafu korak po korak, zašto je pretest intervju najvažniji deo, kolika je pouzdanost i kakvu težinu nalaz ima u postupku.",
     excerpt:
