@@ -61,8 +61,8 @@ export default function HomePage() {
                 Licencirana detektivska agencija
               </p>
               <h1 className="mt-6 text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-[3.35rem]">
-                Privatni detektiv Marinković — istina koju možete{" "}
-                <span className="text-gold-bright">da dokažete</span>
+                Privatni detektiv Marinković — detektivska agencija koja{" "}
+                <span className="text-gold-bright">otkriva istinu</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg text-white/75">
                 Najveći deo prakse čine{" "}
